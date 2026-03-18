@@ -1,0 +1,28 @@
+version: '3.1'
+
+services:
+  mysql:
+    image: mysql:8
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: flight_staging
+    ports:
+      - "3307:3306"
+    networks:
+      - airflow
+
+  analytics_postgres:
+    image: postgres:13
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: flight_analytics
+    ports:
+      - "5433:5432"
+    networks:
+      - airflow
+
+networks:
+  airflow:
+    external: true
+    name: airflow-project-flight-price-analysis_3c0cb1_airflow
